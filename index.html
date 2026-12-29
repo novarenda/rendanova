@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RendaNova - Minha Lojinha Solidária</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;font-family:Arial;background:#f4f7f4;color:#17301f}
+header{background:#0b6b3a;color:#fff;padding:18px;text-align:center}
+header h1{margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;max-width:800px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 8px #0002}
+.capa{height:170px;border-radius:10px;background:linear-gradient(160deg,#0b6b3a,#f97316);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;padding:10px}
+.capa img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+button{background:#f97316;color:#fff;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+.verde{background:#0b6b3a}input{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:9px;box-sizing:border-box}
+.caixa{max-width:520px;margin:16px auto;background:#fff;padding:18px;border-radius:14px}
+.oculto{display:none}.preco{font-size:24px;font-weight:bold;color:#0b6b3a}
+</style></head><body>
+<header><h1>RendaNova</h1><p>Minha Lojinha Solidária</p>
+<button class="verde" style="width:auto" onclick="mostrar('conta')">Entrar / Criar conta</button></header>
+
+<div id="loja" class="grid"></div>
+
+<div id="conta" class="caixa oculto"><h2>Minha conta de vendedor</h2>
+<input id="nome" placeholder="Seu nome"><input id="email" placeholder="Seu e-mail">
+<input id="senha" type="password" placeholder="Sua senha">
+<input id="whats" placeholder="Seu WhatsApp"><input id="pix" placeholder="Sua chave Pix pra receber comissão">
+<button onclick="cadastrar()">Criar conta</button><br><br>
+<button class="verde" onclick="entrar()">Já tenho conta, entrar</button>
+<div id="painel"></div></div>
+
+<div id="compra" class="caixa oculto"><h2 id="tituloCompra"></h2>
+<input id="comprador" placeholder="Seu nome completo">
+<input id="compradorWhats" placeholder="Seu WhatsApp">
+<button onclick="finalizar()">Ver Pix pra pagar</button><div id="pixBox"></div></div>
+
+<div id="adm" class="caixa oculto"><h2>Painel ADM</h2><div id="vendas"></div>
+<h3>Adicionar produto</h3><input id="pNome" placeholder="Nome do livro">
+<input id="pCapa" placeholder="Link da capa"><input id="pPreco" placeholder="Preço, ex: 19.90">
+<input id="pComissao" placeholder="Comissão do vendedor, ex: 12">
+<input id="pLink" placeholder="Link do livro interativo">
+<button onclick="addProduto()">Adicionar produto</button></div>
+
+<script>
+const PIX="43996913393";
+const MEU_WHATS="5543996913393";
+const sb=supabase.createClient("https://ogdswjccrpjmdacibyot.supabase.co","sb_publishable_YkeNPZb8ITCDQSwMoXPlLw_Ty4p3Whv");
+let produtos=[],produtoAtual=null,usuario=null,perfil=null;
+const ref=new URLSearchParams(location.search).get("ref")||"";
+function mostrar(id){document.getElementById(id).classList.toggle("oculto")}
+async function carregar(){
+ const {data}=await sb.from("produtos").select("*").eq("ativo",true).order("id");
+ produtos=data||[];
+ loja.innerHTML=produtos.map(p=>`<div class="card"><div class="capa">${p.capa_url?`<img src="${p.capa_url}">`:p.nome}</div>
+ <h3>${p.nome}</h3><p class="preco">R$ ${Number(p.preco).toFixed(2).replace(".",",")}</p>
+ <button onclick="comprar(${p.id})">Comprar</button></div>`).join("");
+ const {data:{user}}=await sb.auth.getUser(); usuario=user;
+ if(user){const {data:pf}=await sb.from("perfis").select("*").eq("id",user.id).single(); perfil=pf; mostrarPainel();}
+}
+function comprar(id){produtoAtual=produtos.find(p=>p.id==id);tituloCompra.textContent=produtoAtual.nome;compra.classList.remove("oculto");compra.scrollIntoView();}
+async function finalizar(){
+ const pedido="RN-"+Date.now().toString().slice(-6);
+ let vendedorId=null;
+ if(ref){const {data}=await sb.from("perfis").select("*").eq("codigo",ref).single(); if(data)vendedorId=data.id;}
+ await sb.from("vendas").insert({codigo_pedido:pedido,produto_id:produtoAtual.id,comprador_nome:comprador.value,comprador_whatsapp:compradorWhats.value,vendedor_id:vendedorId,vendedor_codigo:ref,valor:produtoAtual.preco,comissao:produtoAtual.comissao});
+ const msg=encodeURIComponent(`Olá, acabei de pagar na RendaNova\nPedido: ${pedido}\nComprador: ${comprador.value}\nWhatsApp: ${compradorWhats.value}\nLivro: ${produtoAtual.nome}\nVendedor ID: ${ref||"loja"}\nSegue o comprovante:`);
+ pixBox.innerHTML=`<p><b>Chave Pix (celular):</b></p><input readonly value="${PIX}"><button onclick="navigator.clipboard.writeText('${PIX}')">Copiar chave Pix</button><br><br><a href="https://wa.me/${MEU_WHATS}?text=${msg}" target="_blank"><button class="verde">Enviar comprovante</button></a>`;
+}
+async function cadastrar(){
+ const {data,error}=await sb.auth.signUp({email:email.value,password:senha.value});
+ if(error)return alert(error.message);
+ const codigo="RN"+Math.floor(1000+Math.random()*9000);
+ await sb.from("perfis").insert({id:data.user.id,nome:nome.value,whatsapp:whats.value,chave_pix:pix.value,codigo});
+ alert("Conta criada. Seu código é "+codigo); carregar();
+}
+async function entrar(){const {error}=await sb.auth.signInWithPassword({email:email.value,password:senha.value}); if(error)alert(error.message); else carregar();}
+async function mostrarPainel(){
+ if(!perfil)return;
+ const link=location.origin+location.pathname+"?ref="+perfil.codigo;
+ const {data:vs}=await sb.from("vendas").select("*").eq("vendedor_id",usuario.id);
+ const aReceber=(vs||[]).filter(v=>v.status=="validada"&&!v.comissao_paga).reduce((s,v)=>s+Number(v.comissao),0);
+ painel.innerHTML=`<h3>Olá, ${perfil.nome||""}</h3><p>Seu ID: <b>${perfil.codigo}</b></p><p>Seu link de afiliado:</p><input readonly value="${link}"><button onclick="navigator.clipboard.writeText('${link}')">Copiar meu link</button><p>Vendas: ${(vs||[]).length}</p><p>Comissão a receber: <b>R$ ${aReceber.toFixed(2).replace(".",",")}</b></p>`;
+ if(perfil.is_admin){adm.classList.remove("oculto"); carregarVendas();}
+}
+async function carregarVendas(){
+ const {data}=await sb.from("vendas").select("*").order("criado_em",{ascending:false});
+ vendas.innerHTML=(data||[]).map(v=>`<p><b>${v.codigo_pedido}</b> ${v.comprador_nome} - ${v.comprador_whatsapp}<br>Vendedor: ${v.vendedor_codigo||"loja"} | R$ ${v.valor} | Comissão R$ ${v.comissao} | ${v.status} ${v.comissao_paga?"| comissão paga":""}<br>
+ <button onclick="mudarVenda('${v.id}','validada')">Validar venda</button>
+ <button class="verde" onclick="pagarComissao('${v.id}')">Comissão paga</button></p><hr>`).join("");
+}
+async function mudarVenda(id,status){await sb.from("vendas").update({status}).eq("id",id);carregarVendas();}
+async function pagarComissao(id){await sb.from("vendas").update({comissao_paga:true}).eq("id",id);carregarVendas();}
+async function addProduto(){await sb.from("produtos").insert({nome:pNome.value,capa_url:pCapa.value,preco:pPreco.value,comissao:pComissao.value,link_livro:pLink.value});alert("Produto adicionado");carregar();}
+carregar();
+</script></body></html>
