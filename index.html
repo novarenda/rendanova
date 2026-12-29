@@ -1,22 +1,38 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RendaNova - Minha Lojinha Solidária</title>
+<title>RendaNova - Sua nova renda extra</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{margin:0;font-family:Arial;background:#f4f7f4;color:#17301f}
-header{background:#0b6b3a;color:#fff;padding:18px;text-align:center}
-header h1{margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;max-width:800px;margin:auto}
-.card{background:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 8px #0002}
-.capa{height:170px;border-radius:10px;background:linear-gradient(160deg,#0b6b3a,#f97316);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;padding:10px}
-.capa img{width:100%;height:100%;object-fit:cover;border-radius:10px}
-button{background:#f97316;color:#fff;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
-.verde{background:#0b6b3a}input{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:9px;box-sizing:border-box}
-.caixa{max-width:520px;margin:16px auto;background:#fff;padding:18px;border-radius:14px}
-.oculto{display:none}.preco{font-size:24px;font-weight:bold;color:#0b6b3a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f6;color:#17301f}
+.topo{background:#063d22;color:#fff;text-align:center;padding:10px;font-weight:bold;font-size:14px}
+header{background:#0b6b3a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:26px}header h1 span{color:#ffb020}
+header button{width:auto;background:#f97316}
+.banner{width:100%;display:block;max-height:460px;object-fit:cover}
+.chamada{text-align:center;padding:26px 16px 4px}.chamada h2{margin:0;font-size:30px}.chamada p{color:#555;font-size:17px}
+.vantagens{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px}
+.vantagens div{background:#fff;border-radius:30px;padding:10px 16px;font-weight:bold;box-shadow:0 2px 8px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:20px;padding:18px;justify-content:center;max-width:1100px;margin:auto}
+.card{background:#fff;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 6px 20px #0002;position:relative}
+.selo{position:absolute;top:12px;left:12px;background:#f97316;color:#fff;font-weight:bold;padding:7px 11px;border-radius:20px;font-size:13px;z-index:2}
+.capa{aspect-ratio:2/3;background:#ddd}.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:16px}.info h3{margin:4px 0;font-size:21px}.desc{color:#666;line-height:1.45;min-height:66px}
+.de{color:#999;text-decoration:line-through}.preco{font-size:32px;font-weight:bold;color:#0b6b3a;margin:4px 0}
+.pix{color:#555;font-size:14px;margin-bottom:14px}
+button{background:#f97316;color:#fff;border:0;padding:15px 18px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;font-size:16px}
+button:hover{background:#ea580c}.verde{background:#0b6b3a}
+input{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:9px}
+.caixa{max-width:520px;margin:16px auto;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 16px #0002}
+.oculto{display:none}footer{background:#063d22;color:#fff;text-align:center;padding:26px;margin-top:30px}
 </style></head><body>
-<header><h1>RendaNova</h1><p>Minha Lojinha Solidária</p>
-<button class="verde" style="width:auto" onclick="mostrar('conta')">Entrar / Criar conta</button></header>
+<div class="topo">EBOOKS DIGITAIS • PAGUE NO PIX • RECEBA NO WHATSAPP</div>
+<header><h1>Renda<span>Nova</span></h1>
+<button onclick="mostrar('conta')">Entrar / Criar conta</button></header>
+<img class="banner" src="banner.webp" alt="RendaNova, sua nova renda extra">
+<section class="chamada"><h2>Sua nova renda extra começa aqui</h2>
+<p>Aprenda, faça e venda. Escolha seu ebook e comece hoje.</p></section>
+<div class="vantagens"><div>📱 Lê no celular</div><div>⚡ Entrega rápida</div><div>💰 Pague no Pix</div><div>🤝 Venda e ganhe comissão</div></div>
 
 <div id="loja" class="grid"></div>
 
@@ -39,6 +55,7 @@ button{background:#f97316;color:#fff;border:0;padding:13px 18px;border-radius:10
 <input id="pComissao" placeholder="Comissão do vendedor, ex: 12">
 <input id="pLink" placeholder="Link do livro interativo">
 <button onclick="addProduto()">Adicionar produto</button></div>
+<footer><b>RendaNova</b><p>Minha Lojinha Solidária • Sua nova renda extra</p></footer>
 
 <script>
 const PIX="43996913393";
@@ -47,12 +64,21 @@ const sb=supabase.createClient("https://ogdswjccrpjmdacibyot.supabase.co","eyJhb
 let produtos=[],produtoAtual=null,usuario=null,perfil=null;
 const ref=new URLSearchParams(location.search).get("ref")||"";
 function mostrar(id){document.getElementById(id).classList.toggle("oculto")}
+function descricao(p){const n=p.nome.toLowerCase();
+ if(n.includes("670"))return "670 ideias de negócios pra você escolher uma e começar a ganhar dinheiro, mesmo do zero.";
+ if(n.includes("socorro"))return "Guia prático pra agir certo numa emergência e proteger quem você ama.";
+ if(n.includes("12")||n.includes("faça")||n.includes("faca"))return "12 ebooks Faça e Venda: aprenda a produzir em casa e vender pra fazer sua renda extra.";
+ return "Ebook digital completo, pra ler no celular onde você estiver.";}
 async function carregar(){
  const {data}=await sb.from("produtos").select("*").eq("ativo",true).order("id");
  produtos=data||[];
- loja.innerHTML=produtos.map(p=>`<div class="card"><div class="capa">${p.capa_url?`<img src="${p.capa_url}">`:p.nome}</div>
- <h3>${p.nome}</h3><p class="preco">R$ ${Number(p.preco).toFixed(2).replace(".",",")}</p>
- <button onclick="comprar(${p.id})">Comprar</button></div>`).join("");
+ loja.innerHTML=produtos.map(p=>`<div class="card"><div class="selo">EBOOK DIGITAL</div>
+ <div class="capa"><img src="${p.capa_url||'banner.webp'}"></div>
+ <div class="info"><h3>${p.nome}</h3><p class="desc">${descricao(p)}</p>
+ <span class="de">De R$ ${(Number(p.preco)*2).toFixed(2).replace(".",",")}</span>
+ <p class="preco">R$ ${Number(p.preco).toFixed(2).replace(".",",")}</p>
+ <p class="pix">no Pix • entrega pelo WhatsApp</p>
+ <button onclick="comprar(${p.id})">🛒 Comprar agora</button></div></div>`).join("");
  const {data:{user}}=await sb.auth.getUser(); usuario=user;
  if(user){const {data:pf}=await sb.from("perfis").select("*").eq("id",user.id).single(); perfil=pf; mostrarPainel();}
 }
