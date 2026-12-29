@@ -1,120 +1,29 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RendaNova - Sua nova renda extra</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f6;color:#17301f}
-.topo{background:#063d22;color:#fff;text-align:center;padding:10px;font-weight:bold;font-size:14px}
-header{background:#0b6b3a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:26px}header h1 span{color:#ffb020}
-header button{width:auto;background:#f97316}
-.banner{width:100%;display:block;max-height:460px;object-fit:cover}
-.chamada{text-align:center;padding:26px 16px 4px}.chamada h2{margin:0;font-size:30px}.chamada p{color:#555;font-size:17px}
-.vantagens{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px}
-.vantagens div{background:#fff;border-radius:30px;padding:10px 16px;font-weight:bold;box-shadow:0 2px 8px #0001}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:20px;padding:18px;justify-content:center;max-width:1100px;margin:auto}
-.card{background:#fff;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 6px 20px #0002;position:relative}
-.selo{position:absolute;top:12px;left:12px;background:#f97316;color:#fff;font-weight:bold;padding:7px 11px;border-radius:20px;font-size:13px;z-index:2}
-.capa{aspect-ratio:2/3;background:#ddd}.capa img{width:100%;height:100%;object-fit:cover;display:block}
-.info{padding:16px}.info h3{margin:4px 0;font-size:21px}.desc{color:#666;line-height:1.45;min-height:66px}
-.de{color:#999;text-decoration:line-through}.preco{font-size:32px;font-weight:bold;color:#0b6b3a;margin:4px 0}
-.pix{color:#555;font-size:14px;margin-bottom:14px}
-button{background:#f97316;color:#fff;border:0;padding:15px 18px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;font-size:16px}
-button:hover{background:#ea580c}.verde{background:#0b6b3a}
-input{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:9px}
-.caixa{max-width:520px;margin:16px auto;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 16px #0002}
-.oculto{display:none}footer{background:#063d22;color:#fff;text-align:center;padding:26px;margin-top:30px}
-</style></head><body>
-<div class="topo">EBOOKS DIGITAIS • PAGUE NO PIX • RECEBA NO WHATSAPP</div>
-<header><h1>Renda<span>Nova</span></h1>
-<button onclick="mostrar('conta')">Entrar / Criar conta</button></header>
-<img class="banner" src="banner.jpg" alt="RendaNova, sua nova renda extra">
-<section class="chamada"><h2>Sua nova renda extra começa aqui</h2>
-<p>Aprenda, faça e venda. Escolha seu ebook e comece hoje.</p></section>
-<div class="vantagens"><div>📱 Lê no celular</div><div>⚡ Entrega rápida</div><div>💰 Pague no Pix</div><div>🤝 Venda e ganhe comissão</div></div>
+<img src="banner.png" style="width:100%;display:block">
 
-<div id="loja" class="grid"></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:20px">
+  <img src="capa670.png" style="width:260px;cursor:pointer">
+  <img src="capasocorros.png" style="width:260px;cursor:pointer">
+  <img src="capafaca.png" onclick="document.getElementById('janelaFaca').style.display='flex'" style="width:260px;cursor:pointer">
+</div>
 
-<div id="conta" class="caixa oculto"><h2>Minha conta de vendedor</h2>
-<input id="nome" placeholder="Seu nome"><input id="email" placeholder="Seu e-mail">
-<input id="senha" type="password" placeholder="Sua senha">
-<input id="whats" placeholder="Seu WhatsApp"><input id="pix" placeholder="Sua chave Pix pra receber comissão">
-<button onclick="cadastrar()">Criar conta</button><br><br>
-<button class="verde" onclick="entrar()">Já tenho conta, entrar</button>
-<div id="painel"></div></div>
-
-<div id="compra" class="caixa oculto"><h2 id="tituloCompra"></h2>
-<input id="comprador" placeholder="Seu nome completo">
-<input id="compradorWhats" placeholder="Seu WhatsApp">
-<button onclick="finalizar()">Ver Pix pra pagar</button><div id="pixBox"></div></div>
-
-<div id="adm" class="caixa oculto"><h2>Painel ADM</h2><div id="vendas"></div>
-<h3>Adicionar produto</h3><input id="pNome" placeholder="Nome do livro">
-<input id="pCapa" placeholder="Link da capa"><input id="pPreco" placeholder="Preço, ex: 19.90">
-<input id="pComissao" placeholder="Comissão do vendedor, ex: 12">
-<input id="pLink" placeholder="Link do livro interativo">
-<button onclick="addProduto()">Adicionar produto</button></div>
-<footer><b>RendaNova</b><p>Minha Lojinha Solidária • Sua nova renda extra</p></footer>
-
-<script>
-const PIX="43996913393";
-const MEU_WHATS="5543996913393";
-const sb=supabase.createClient("https://ogdswjccrpjmdacibyot.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9nZHN3amNjcnBqbWRhY2lieW90Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTY3MTQsImV4cCI6MjExNDEzMjcxNH0.DEKsZm2tKOjBwcC1m9Qmhv8Svqcb4wE62eLIrKU1_-o");
-let produtos=[],produtoAtual=null,usuario=null,perfil=null;
-const ref=new URLSearchParams(location.search).get("ref")||"";
-function mostrar(id){document.getElementById(id).classList.toggle("oculto")}
-function descricao(p){const n=p.nome.toLowerCase();
- if(n.includes("670"))return "670 ideias de negócios pra você escolher uma e começar a ganhar dinheiro, mesmo do zero.";
- if(n.includes("socorro"))return "Guia prático pra agir certo numa emergência e proteger quem você ama.";
- if(n.includes("12")||n.includes("faça")||n.includes("faca"))return "12 ebooks Faça e Venda: aprenda a produzir em casa e vender pra fazer sua renda extra.";
- return "Ebook digital completo, pra ler no celular onde você estiver.";}
-async function carregar(){
- const {data}=await sb.from("produtos").select("*").eq("ativo",true).order("id");
- produtos=data||[];
- loja.innerHTML=produtos.map(p=>`<div class="card"><div class="selo">EBOOK DIGITAL</div>
- <div class="capa"><img src="${p.capa_url||'banner.jpg'}"></div>
- <div class="info"><h3>${p.nome}</h3><p class="desc">${descricao(p)}</p>
- <span class="de">De R$ ${(Number(p.preco)*2).toFixed(2).replace(".",",")}</span>
- <p class="preco">R$ ${Number(p.preco).toFixed(2).replace(".",",")}</p>
- <p class="pix">no Pix • entrega pelo WhatsApp</p>
- <button onclick="comprar(${p.id})">🛒 Comprar agora</button></div></div>`).join("");
- const {data:{user}}=await sb.auth.getUser(); usuario=user;
- if(user){const {data:pf}=await sb.from("perfis").select("*").eq("id",user.id).single(); perfil=pf; mostrarPainel();}
-}
-function comprar(id){produtoAtual=produtos.find(p=>p.id==id);tituloCompra.textContent=produtoAtual.nome;compra.classList.remove("oculto");compra.scrollIntoView();}
-async function finalizar(){
- const pedido="RN-"+Date.now().toString().slice(-6);
- let vendedorId=null;
- if(ref){const {data}=await sb.from("perfis").select("*").eq("codigo",ref).single(); if(data)vendedorId=data.id;}
- await sb.from("vendas").insert({codigo_pedido:pedido,produto_id:produtoAtual.id,comprador_nome:comprador.value,comprador_whatsapp:compradorWhats.value,vendedor_id:vendedorId,vendedor_codigo:ref,valor:produtoAtual.preco,comissao:produtoAtual.comissao});
- const msg=encodeURIComponent(`Olá, acabei de pagar na RendaNova\nPedido: ${pedido}\nComprador: ${comprador.value}\nWhatsApp: ${compradorWhats.value}\nLivro: ${produtoAtual.nome}\nVendedor ID: ${ref||"loja"}\nSegue o comprovante:`);
- pixBox.innerHTML=`<p><b>Chave Pix (celular):</b></p><input readonly value="${PIX}"><button onclick="navigator.clipboard.writeText('${PIX}')">Copiar chave Pix</button><br><br><a href="https://wa.me/${MEU_WHATS}?text=${msg}" target="_blank"><button class="verde">Enviar comprovante</button></a>`;
-}
-async function cadastrar(){
- const {data,error}=await sb.auth.signUp({email:email.value,password:senha.value});
- if(error)return alert(error.message);
- const codigo="RN"+Math.floor(1000+Math.random()*9000);
- await sb.from("perfis").insert({id:data.user.id,nome:nome.value,whatsapp:whats.value,chave_pix:pix.value,codigo});
- alert("Conta criada. Seu código é "+codigo); carregar();
-}
-async function entrar(){const {error}=await sb.auth.signInWithPassword({email:email.value,password:senha.value}); if(error)alert(error.message); else carregar();}
-async function mostrarPainel(){
- if(!perfil)return;
- const link=location.origin+location.pathname+"?ref="+perfil.codigo;
- const {data:vs}=await sb.from("vendas").select("*").eq("vendedor_id",usuario.id);
- const aReceber=(vs||[]).filter(v=>v.status=="validada"&&!v.comissao_paga).reduce((s,v)=>s+Number(v.comissao),0);
- painel.innerHTML=`<h3>Olá, ${perfil.nome||""}</h3><p>Seu ID: <b>${perfil.codigo}</b></p><p>Seu link de afiliado:</p><input readonly value="${link}"><button onclick="navigator.clipboard.writeText('${link}')">Copiar meu link</button><p>Vendas: ${(vs||[]).length}</p><p>Comissão a receber: <b>R$ ${aReceber.toFixed(2).replace(".",",")}</b></p>`;
- if(perfil.is_admin){adm.classList.remove("oculto"); carregarVendas();}
-}
-async function carregarVendas(){
- const {data}=await sb.from("vendas").select("*").order("criado_em",{ascending:false});
- vendas.innerHTML=(data||[]).map(v=>`<p><b>${v.codigo_pedido}</b> ${v.comprador_nome} - ${v.comprador_whatsapp}<br>Vendedor: ${v.vendedor_codigo||"loja"} | R$ ${v.valor} | Comissão R$ ${v.comissao} | ${v.status} ${v.comissao_paga?"| comissão paga":""}<br>
- <button onclick="mudarVenda('${v.id}','validada')">Validar venda</button>
- <button class="verde" onclick="pagarComissao('${v.id}')">Comissão paga</button></p><hr>`).join("");
-}
-async function mudarVenda(id,status){await sb.from("vendas").update({status}).eq("id",id);carregarVendas();}
-async function pagarComissao(id){await sb.from("vendas").update({comissao_paga:true}).eq("id",id);carregarVendas();}
-async function addProduto(){await sb.from("produtos").insert({nome:pNome.value,capa_url:pCapa.value,preco:pPreco.value,comissao:pComissao.value,link_livro:pLink.value});alert("Produto adicionado");carregar();}
-carregar();
-</script></body></html>
+<div id="janelaFaca" onclick="if(event.target==this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;z-index:999;padding:16px">
+  <div style="background:#fff;max-width:520px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:24px">
+    <button onclick="document.getElementById('janelaFaca').style.display='none'" style="float:right;font-size:22px;border:0;background:none;cursor:pointer">✕</button>
+    <h2>Livro Interativo Faça e Venda</h2>
+    <p>São 12 cursos completos em um só livro interativo, pra você aprender, produzir e vender:</p>
+    <ol>
+      <li>250 Receitas de Docinhos Sem Açúcar</li>
+      <li>Pastelaria Lucrativa: Ganhe Dinheiro com Pastel</li>
+      <li>Mestre do Espetinho Lucrativo</li>
+      <li>Ganhe Dinheiro com Brigadeiro Gourmet</li>
+      <li>Faça e Venda Cerveja Artesanal</li>
+      <li>Ganhe Dinheiro com Churros Gourmet</li>
+      <li>Faça e Venda Bolos Caseiros Lucrativos</li>
+      <li>Ganhe Dinheiro com Donuts Gourmet</li>
+      <li>Frango Assado Lucrativo: Faça e Venda</li>
+      <li>Ganhe Dinheiro com Geladinho Gourmet</li>
+      <li>Faça e Venda Pipoca Gourmet</li>
+      <li>Marmitas Fit Lucrativas</li>
+    </ol>
+  </div>
+</div>
