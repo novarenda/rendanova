@@ -29,7 +29,7 @@ input{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:9
 <div class="topo">EBOOKS DIGITAIS • PAGUE NO PIX • RECEBA NO WHATSAPP</div>
 <header><h1>Renda<span>Nova</span></h1>
 <button onclick="mostrar('conta')">Entrar / Criar conta</button></header>
-<img class="banner" src="banner.webp" alt="RendaNova, sua nova renda extra">
+<img class="banner" src="banner.jpg" alt="RendaNova, sua nova renda extra">
 <section class="chamada"><h2>Sua nova renda extra começa aqui</h2>
 <p>Aprenda, faça e venda. Escolha seu ebook e comece hoje.</p></section>
 <div class="vantagens"><div>📱 Lê no celular</div><div>⚡ Entrega rápida</div><div>💰 Pague no Pix</div><div>🤝 Venda e ganhe comissão</div></div>
@@ -73,7 +73,7 @@ async function carregar(){
  const {data}=await sb.from("produtos").select("*").eq("ativo",true).order("id");
  produtos=data||[];
  loja.innerHTML=produtos.map(p=>`<div class="card"><div class="selo">EBOOK DIGITAL</div>
- <div class="capa"><img src="${p.capa_url||'banner.webp'}"></div>
+ <div class="capa"><img src="${p.capa_url||'banner.jpg'}"></div>
  <div class="info"><h3>${p.nome}</h3><p class="desc">${descricao(p)}</p>
  <span class="de">De R$ ${(Number(p.preco)*2).toFixed(2).replace(".",",")}</span>
  <p class="preco">R$ ${Number(p.preco).toFixed(2).replace(".",",")}</p>
