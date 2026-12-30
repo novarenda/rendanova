@@ -22,10 +22,11 @@ p{font-size:17px;line-height:1.55}
 .passo{background:#fff;border-radius:16px;padding:20px;width:240px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .passo b{color:#e65100;font-size:20px}
 .janela{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;z-index:999;padding:14px}
-.caixa{background:#fff;border-radius:16px;max-height:94vh;overflow:auto;text-align:center;width:100%;max-width:480px;padding:18px}
+.caixa{background:#fff;border-radius:16px;max-height:94vh;overflow:auto;width:100%;max-width:520px;padding:20px}
 .caixa img{width:100%;border-radius:12px}
+.caixa p,.caixa li{font-size:16px;line-height:1.55;text-align:left}
 .fechar{float:right;background:#eee;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
-.botao{display:inline-block;background:#ff6d00;color:#fff;font-size:19px;font-weight:bold;padding:14px 28px;border-radius:50px;text-decoration:none;margin-top:12px;border:0;cursor:pointer}
+.botao{display:block;background:#ff6d00;color:#fff;font-size:19px;font-weight:bold;padding:14px 20px;border-radius:50px;text-decoration:none;margin:12px auto;border:0;cursor:pointer;width:90%}
 footer{text-align:center;padding:24px;color:#666}
 </style>
 </head>
@@ -35,29 +36,33 @@ footer{text-align:center;padding:24px;color:#666}
 <h1>O que é o RendaNova?</h1>
 <p>O RendaNova nasceu pra quem quer construir uma renda de verdade com as próprias mãos. Livros interativos práticos e diretos ao ponto, que ensinam passo a passo a produzir e vender, mesmo começando do zero, da cozinha da sua casa.</p>
 </div>
+
 <div class="loja">
 <div class="produto">
 <img src="capa670.jpg">
 <h3>670 Ideias de Negócios</h3>
 <p class="preco">R$ 19,90</p>
-<p class="saiba" onclick="descricao('670 Ideias de Negócios','São 670 ideias de negócios pra você escolher a que combina com você, com seu bolso e com sua cidade. Ideal pra quem quer empreender mas não sabe por onde começar.')">SAIBA MAIS</p>
+<p class="saiba" onclick="abrir('desc670')">SAIBA MAIS</p>
 <button class="comprar" onclick="comprar('670 Ideias de Negócios','R$ 19,90')">🛒 COMPRAR</button>
 </div>
+
 <div class="produto">
 <img src="capasocorros.jpg">
 <h3>Primeiros Socorros</h3>
 <p class="preco">R$ 14,90</p>
-<p class="saiba" onclick="descricao('Primeiros Socorros','Guia prático de primeiros socorros pra você saber como agir numa emergência, em casa, no trabalho ou na rua, até a ajuda chegar. Conhecimento que salva vidas.')">SAIBA MAIS</p>
+<p class="saiba" onclick="abrir('descSocorros')">SAIBA MAIS</p>
 <button class="comprar" onclick="comprar('Primeiros Socorros','R$ 14,90')">🛒 COMPRAR</button>
 </div>
+
 <div class="produto">
 <img src="capafaca.jpg">
 <h3>Livro Interativo Faça e Venda</h3>
 <p class="preco">R$ 27,00</p>
-<p class="saiba" onclick="descricaoFaca()">SAIBA MAIS</p>
+<p class="saiba" onclick="abrir('descFaca')">SAIBA MAIS</p>
 <button class="comprar" onclick="comprar('Livro Interativo Faça e Venda','R$ 27,00')">🛒 COMPRAR</button>
 </div>
 </div>
+
 <div class="secao">
 <h2>💰 Ganhe dinheiro sendo afiliado RendaNova</h2>
 <p>Não quer produzir? Ganhe indicando nossos livros. Você divulga seu link exclusivo e recebe comissão por cada venda feita através dele, sem produto, sem estoque e sem atender cliente.</p>
@@ -69,46 +74,84 @@ footer{text-align:center;padding:24px;color:#666}
 </div>
 <footer>RendaNova © 2026 - Aprenda, produza e venda.</footer>
 
-<div class="janela" id="janelaDescricao" onclick="if(event.target==this)this.style.display='none'">
+<!-- DESCRIÇÃO 670 -->
+<div class="janela" id="desc670" onclick="if(event.target==this)this.style.display='none'">
 <div class="caixa">
-<button class="fechar" onclick="document.getElementById('janelaDescricao').style.display='none'">✕</button>
-<h2 id="descTitulo"></h2>
-<img id="descImagem" src="listafaca.jpg" style="display:none">
-<p id="descTexto"></p>
+<button class="fechar" onclick="fechar('desc670')">✕</button>
+<h2>💡 670 IDEIAS DE NEGÓCIOS</h2>
+<p>Nesse ebook você vai encontrar <b>670 ideias de negócios</b> pra sair do zero e começar a empreender, mesmo com pouco dinheiro. Você vai descobrir oportunidades pra trabalhar de casa, pela internet, na sua cidade e no seu bairro, escolhendo a ideia que combina com seu bolso, seu tempo e suas habilidades. Ideal pra quem quer uma renda extra ou até construir seu próprio negócio e conquistar sua independência financeira.</p>
+<p><b>CONTEÚDO:</b></p>
+<ul>
+<li><b>Ideias pra começar com pouco investimento:</b> Negócios simples e lucrativos pra quem tá começando.</li>
+<li><b>Ideias pra trabalhar de casa:</b> Produza, venda e atenda clientes sem sair de casa.</li>
+<li><b>Ideias de vendas e serviços:</b> Oportunidades que todo bairro e toda cidade precisam.</li>
+<li><b>Ideias pela internet:</b> Formas de ganhar dinheiro usando só o celular.</li>
+<li><b>Como escolher sua ideia:</b> Como analisar custo, lucro e demanda antes de começar.</li>
+</ul>
+<p>👤 <b>PRA QUEM É INDICADO:</b> Para quem quer empreender mas não sabe por onde começar, para quem busca uma renda extra e para quem quer sair do emprego e ter o próprio negócio.</p>
+<p>💳 <b>FORMA DE PAGAMENTO E ENTREGA:</b> O pagamento é feito no <b>Pix</b>, de forma rápida e segura. É só clicar no botão <b>COMPRAR</b> abaixo da capa do livro, copiar a chave Pix, fazer o pagamento e enviar o comprovante pelo WhatsApp. Assim que confirmarmos, você recebe o livro <b>diretamente no seu WhatsApp</b>, pra ler no celular quando quiser.</p>
 </div>
 </div>
 
-<div class="janela" id="janelaCompra" onclick="if(event.target==this)this.style.display='none'">
+<!-- DESCRIÇÃO SOCORROS -->
+<div class="janela" id="descSocorros" onclick="if(event.target==this)this.style.display='none'">
 <div class="caixa">
-<button class="fechar" onclick="document.getElementById('janelaCompra').style.display='none'">✕</button>
+<button class="fechar" onclick="fechar('descSocorros')">✕</button>
+<h2>🚑 PRIMEIROS SOCORROS</h2>
+<p>Nesse ebook você aprenderá como agir nas principais emergências do dia a dia, com calma e do jeito certo, até a ajuda profissional chegar. Você vai dominar as técnicas básicas de primeiros socorros pra proteger sua família, seus filhos, clientes e colegas de trabalho. Um conhecimento que pode salvar uma vida em casa, na rua, na escola ou no trabalho.</p>
+<p><b>CONTEÚDO:</b></p>
+<ul>
+<li><b>Como agir numa emergência:</b> O que fazer nos primeiros minutos, sem entrar em pânico.</li>
+<li><b>Engasgo, desmaio e convulsão:</b> Como socorrer crianças e adultos corretamente.</li>
+<li><b>Cortes, queimaduras e quedas:</b> Cuidados imediatos pra evitar piorar a situação.</li>
+<li><b>Parada cardíaca e respiração:</b> Noções de reanimação e quando chamar o socorro.</li>
+<li><b>Kit de primeiros socorros:</b> O que ter em casa, no carro e no trabalho.</li>
+</ul>
+<p>👤 <b>PRA QUEM É INDICADO:</b> Para pais e mães, professores, cuidadores, comerciantes, motoristas e para qualquer pessoa que quer estar preparada pra ajudar numa emergência.</p>
+<p>💳 <b>FORMA DE PAGAMENTO E ENTREGA:</b> O pagamento é feito no <b>Pix</b>, de forma rápida e segura. É só clicar no botão <b>COMPRAR</b> abaixo da capa do livro, copiar a chave Pix, fazer o pagamento e enviar o comprovante pelo WhatsApp. Assim que confirmarmos, você recebe o livro <b>diretamente no seu WhatsApp</b>, pra ler no celular quando quiser.</p>
+</div>
+</div>
+
+<!-- DESCRIÇÃO FAÇA E VENDA -->
+<div class="janela" id="descFaca" onclick="if(event.target==this)this.style.display='none'">
+<div class="caixa">
+<button class="fechar" onclick="fechar('descFaca')">✕</button>
+<h2>🍰 LIVRO INTERATIVO FAÇA E VENDA</h2>
+<img src="listafaca.jpg">
+<p>Nesse livro interativo você aprenderá a produzir produtos deliciosos e lucrativos pra vender, dominando as receitas passo a passo, a apresentação e as estratégias de venda. É ideal pra quem quer vender por encomenda, no bairro, no trabalho, em feiras ou pelo delivery, começando da cozinha da própria casa, mesmo sem experiência. Com dedicação, você pode construir uma renda extra todo mês vendendo produtos que todo mundo ama comprar.</p>
+<p><b>CONTEÚDO:</b></p>
+<ul>
+<li><b>Receitas completas passo a passo:</b> Tudo que tá na lista da imagem acima, explicado de forma simples.</li>
+<li><b>Técnicas de produção:</b> Como fazer com qualidade, sem desperdício e no ponto certo.</li>
+<li><b>Embalagem e conservação:</b> Como armazenar e entregar de forma prática, bonita e segura.</li>
+<li><b>Estratégias de vendas e preço:</b> Como precificar corretamente, calcular seu lucro e conquistar clientes.</li>
+<li><b>Onde vender:</b> Encomendas, WhatsApp, Instagram, feiras, bares e delivery.</li>
+</ul>
+<p>👤 <b>PRA QUEM É INDICADO:</b> Para quem deseja aprender a fazer produtos de alta qualidade, entrar no ramo de alimentos ou ganhar uma renda extra com produtos populares e acessíveis, trabalhando de casa.</p>
+<p>💳 <b>FORMA DE PAGAMENTO E ENTREGA:</b> O pagamento é feito no <b>Pix</b>, de forma rápida e segura. É só clicar no botão <b>COMPRAR</b> abaixo da capa do livro, copiar a chave Pix, fazer o pagamento e enviar o comprovante pelo WhatsApp. Assim que confirmarmos, você recebe o livro <b>diretamente no seu WhatsApp</b>, pra ler no celular quando quiser.</p>
+</div>
+</div>
+
+<!-- COMPRA / PIX -->
+<div class="janela" id="janelaCompra" onclick="if(event.target==this)this.style.display='none'">
+<div class="caixa" style="text-align:center">
+<button class="fechar" onclick="fechar('janelaCompra')">✕</button>
 <h2 id="compraTitulo"></h2>
-<p class="preco" id="compraPreco"></p>
-<p><b>Chave Pix (celular):</b></p>
-<p style="font-size:24px;font-weight:bold;margin:0">43996913393</p>
+<p class="preco" id="compraPreco" style="text-align:center"></p>
+<p style="text-align:center">Pague com Pix copiando a chave:</p>
 <button class="botao" onclick="navigator.clipboard.writeText('43996913393');this.innerText='✅ CHAVE COPIADA!'">📋 COPIAR CHAVE PIX</button>
-<br>
 <a class="botao" style="background:#25d366" href="https://wa.me/5543996913393?text=Ol%C3%A1!%20Acabei%20de%20pagar%2C%20segue%20meu%20comprovante." target="_blank">📲 ENVIAR COMPROVANTE</a>
-<p>Depois de pagar, envie o comprovante no WhatsApp <b>43 99691-3393</b> e receba seu livro.</p>
+<p style="text-align:center">Depois de pagar, envie o comprovante pelo WhatsApp e receba seu livro no WhatsApp.</p>
 </div>
 </div>
 
 <script>
-function descricao(titulo,texto){
-document.getElementById('descTitulo').innerText=titulo;
-document.getElementById('descTexto').innerText=texto;
-document.getElementById('descImagem').style.display='none';
-document.getElementById('janelaDescricao').style.display='flex';
-}
-function descricaoFaca(){
-document.getElementById('descTitulo').innerText='Livro Interativo Faça e Venda';
-document.getElementById('descTexto').innerText='';
-document.getElementById('descImagem').style.display='block';
-document.getElementById('janelaDescricao').style.display='flex';
-}
+function abrir(id){document.getElementById(id).style.display='flex'}
+function fechar(id){document.getElementById(id).style.display='none'}
 function comprar(titulo,preco){
 document.getElementById('compraTitulo').innerText=titulo;
 document.getElementById('compraPreco').innerText=preco;
-document.getElementById('janelaCompra').style.display='flex';
+abrir('janelaCompra');
 }
 </script>
 </body>
