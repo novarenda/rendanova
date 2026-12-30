@@ -8,8 +8,7 @@
 body{margin:0;font-family:Arial,sans-serif;background:#f2f2f2;color:#222}
 .banner{width:100%;display:block}
 .secao{max-width:1000px;margin:auto;padding:30px 18px;text-align:center}
-h1{color:#0b6e2f;font-size:32px}
-h2{color:#0b6e2f;font-size:27px}
+h1{color:#0b6e2f;font-size:32px}h2{color:#0b6e2f;font-size:27px}
 p{font-size:17px;line-height:1.55}
 .loja{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:10px 16px 34px}
 .produto{background:#fff;width:270px;max-width:90vw;border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.16);padding-bottom:18px}
@@ -23,11 +22,14 @@ p{font-size:17px;line-height:1.55}
 .passo b{color:#e65100;font-size:20px}
 .janela{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;z-index:999;padding:14px}
 .caixa{background:#fff;border-radius:16px;max-height:94vh;overflow:auto;width:100%;max-width:520px;padding:20px}
-.caixa img{width:100%;border-radius:12px}
 .caixa p,.caixa li{font-size:16px;line-height:1.55;text-align:left}
 .fechar{float:right;background:#eee;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
 .botao{display:block;background:#ff6d00;color:#fff;font-size:19px;font-weight:bold;padding:14px 20px;border-radius:50px;text-decoration:none;margin:12px auto;border:0;cursor:pointer;width:90%}
+.verde{background:#1b8a3c}.cinza{background:#555}
+input{width:90%;padding:14px;margin:7px auto;display:block;font-size:17px;border:1px solid #ccc;border-radius:10px}
 footer{text-align:center;padding:24px;color:#666}
+table{width:100%;font-size:14px;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:7px;text-align:left}
 </style>
 </head>
 <body>
@@ -35,123 +37,163 @@ footer{text-align:center;padding:24px;color:#666}
 <div class="secao">
 <h1>O que é o RendaNova?</h1>
 <p>O RendaNova nasceu pra quem quer construir uma renda de verdade com as próprias mãos. Livros interativos práticos e diretos ao ponto, que ensinam passo a passo a produzir e vender, mesmo começando do zero, da cozinha da sua casa.</p>
+<button class="comprar" onclick="abrir('janelaLogin')">👤 ENTRAR / CADASTRAR</button>
 </div>
 
 <div class="loja">
-<div class="produto">
-<img src="capa670.jpg">
-<h3>670 Ideias de Negócios</h3>
-<p class="preco">R$ 19,90</p>
-<p class="saiba" onclick="abrir('desc670')">SAIBA MAIS</p>
-<button class="comprar" onclick="comprar('670 Ideias de Negócios','R$ 19,90')">🛒 COMPRAR</button>
-</div>
-
-<div class="produto">
-<img src="capasocorros.jpg">
-<h3>Primeiros Socorros</h3>
-<p class="preco">R$ 14,90</p>
-<p class="saiba" onclick="abrir('descSocorros')">SAIBA MAIS</p>
-<button class="comprar" onclick="comprar('Primeiros Socorros','R$ 14,90')">🛒 COMPRAR</button>
-</div>
-
-<div class="produto">
-<img src="capafaca.jpg">
-<h3>Livro Interativo Faça e Venda</h3>
-<p class="preco">R$ 27,00</p>
-<p class="saiba" onclick="abrir('descFaca')">SAIBA MAIS</p>
-<button class="comprar" onclick="comprar('Livro Interativo Faça e Venda','R$ 27,00')">🛒 COMPRAR</button>
-</div>
+<div class="produto"><img src="capa670.jpg"><h3>670 Ideias de Negócios</h3><p class="preco">R$ 19,90</p><p class="saiba" onclick="abrir('desc670')">SAIBA MAIS</p><button class="comprar" onclick="comprar('670 Ideias de Negócios','R$ 19,90')">🛒 COMPRAR</button></div>
+<div class="produto"><img src="capasocorros.jpg"><h3>Primeiros Socorros</h3><p class="preco">R$ 14,90</p><p class="saiba" onclick="abrir('descSocorros')">SAIBA MAIS</p><button class="comprar" onclick="comprar('Primeiros Socorros','R$ 14,90')">🛒 COMPRAR</button></div>
+<div class="produto"><img src="capafaca.jpg"><h3>Livro Interativo Faça e Venda</h3><p class="preco">R$ 27,00</p><p class="saiba" onclick="abrir('descFaca')">SAIBA MAIS</p><button class="comprar" onclick="comprar('Livro Interativo Faça e Venda','R$ 27,00')">🛒 COMPRAR</button></div>
 </div>
 
 <div class="secao">
 <h2>💰 Ganhe dinheiro sendo afiliado RendaNova</h2>
 <p>Não quer produzir? Ganhe indicando nossos livros. Você divulga seu link exclusivo e recebe comissão por cada venda feita através dele, sem produto, sem estoque e sem atender cliente.</p>
 <div class="passos">
-<div class="passo"><b>1. Cadastre-se</b><p>Cadastro gratuito e você recebe seu link exclusivo.</p></div>
+<div class="passo"><b>1. Cadastre-se</b><p>Cadastro gratuito com seu CPF e você recebe seu link exclusivo.</p></div>
 <div class="passo"><b>2. Divulgue</b><p>Compartilhe no WhatsApp, Instagram e Facebook.</p></div>
 <div class="passo"><b>3. Receba</b><p>A cada venda pelo seu link, a comissão é sua.</p></div>
 </div>
+<button class="botao verde" style="max-width:420px" onclick="abrir('janelaCadastro')">📝 QUERO ME CADASTRAR</button>
+<p><a href="#" onclick="abrir('janelaAdmLogin');return false">Área do ADM</a></p>
 </div>
 <footer>RendaNova © 2026 - Aprenda, produza e venda.</footer>
 
-<!-- DESCRIÇÃO 670 -->
-<div class="janela" id="desc670" onclick="if(event.target==this)this.style.display='none'">
-<div class="caixa">
+<!-- CADASTRO -->
+<div class="janela" id="janelaCadastro"><div class="caixa">
+<button class="fechar" onclick="fechar('janelaCadastro')">✕</button>
+<h2>Cadastro de Afiliado</h2>
+<input id="cadNome" placeholder="Seu nome completo">
+<input id="cadCpf" placeholder="Seu CPF (só números)" inputmode="numeric" maxlength="11">
+<input id="cadWhats" placeholder="Seu WhatsApp com DDD" inputmode="numeric">
+<input id="cadSenha" type="password" placeholder="Crie uma senha">
+<button class="botao verde" onclick="cadastrar()">CADASTRAR</button>
+<p style="text-align:center">Já tem cadastro? <a href="#" onclick="fechar('janelaCadastro');abrir('janelaLogin');return false">Entrar</a></p>
+</div></div>
+
+<!-- LOGIN -->
+<div class="janela" id="janelaLogin"><div class="caixa">
+<button class="fechar" onclick="fechar('janelaLogin')">✕</button>
+<h2>Entrar</h2>
+<input id="loginCpf" placeholder="Seu CPF (só números)" inputmode="numeric" maxlength="11">
+<input id="loginSenha" type="password" placeholder="Sua senha">
+<button class="botao verde" onclick="entrar()">ENTRAR</button>
+<p style="text-align:center">Ainda não tem cadastro? <a href="#" onclick="fechar('janelaLogin');abrir('janelaCadastro');return false">Cadastrar</a></p>
+</div></div>
+
+<!-- PAINEL USUÁRIO -->
+<div class="janela" id="painelUsuario"><div class="caixa">
+<button class="fechar" onclick="fechar('painelUsuario')">✕</button>
+<h2 id="userTitulo">Meu Painel</h2>
+<p><b>Seu link de afiliado:</b></p>
+<input id="meuLink" readonly>
+<button class="botao" onclick="navigator.clipboard.writeText(document.getElementById('meuLink').value);this.innerText='✅ LINK COPIADO!'">📋 COPIAR MEU LINK</button>
+<p>Divulgue esse link. Toda venda feita por ele é registrada no seu CPF pra você receber sua comissão.</p>
+<button class="botao cinza" onclick="localStorage.removeItem('logado');fechar('painelUsuario')">SAIR</button>
+</div></div>
+
+<!-- LOGIN ADM -->
+<div class="janela" id="janelaAdmLogin"><div class="caixa">
+<button class="fechar" onclick="fechar('janelaAdmLogin')">✕</button>
+<h2>Área do ADM</h2>
+<input id="admSenha" type="password" placeholder="Senha do ADM">
+<button class="botao" onclick="entrarAdm()">ENTRAR</button>
+</div></div>
+
+<!-- PAINEL ADM -->
+<div class="janela" id="painelAdm"><div class="caixa">
+<button class="fechar" onclick="fechar('painelAdm')">✕</button>
+<h2>Painel do ADM</h2>
+<p>Afiliados cadastrados neste aparelho:</p>
+<div id="listaAdm"></div>
+</div></div>
+
+<!-- DESCRIÇÕES -->
+<div class="janela" id="desc670" onclick="if(event.target==this)this.style.display='none'"><div class="caixa">
 <button class="fechar" onclick="fechar('desc670')">✕</button>
 <h2>💡 670 IDEIAS DE NEGÓCIOS</h2>
-<p>Nesse ebook você vai encontrar <b>670 ideias de negócios</b> pra sair do zero e começar a empreender, mesmo com pouco dinheiro. Você vai descobrir oportunidades pra trabalhar de casa, pela internet, na sua cidade e no seu bairro, escolhendo a ideia que combina com seu bolso, seu tempo e suas habilidades. Ideal pra quem quer uma renda extra ou até construir seu próprio negócio e conquistar sua independência financeira.</p>
-<p><b>CONTEÚDO:</b></p>
-<ul>
-<li><b>Ideias pra começar com pouco investimento:</b> Negócios simples e lucrativos pra quem tá começando.</li>
-<li><b>Ideias pra trabalhar de casa:</b> Produza, venda e atenda clientes sem sair de casa.</li>
-<li><b>Ideias de vendas e serviços:</b> Oportunidades que todo bairro e toda cidade precisam.</li>
-<li><b>Ideias pela internet:</b> Formas de ganhar dinheiro usando só o celular.</li>
-<li><b>Como escolher sua ideia:</b> Como analisar custo, lucro e demanda antes de começar.</li>
-</ul>
-<p>👤 <b>PRA QUEM É INDICADO:</b> Para quem quer empreender mas não sabe por onde começar, para quem busca uma renda extra e para quem quer sair do emprego e ter o próprio negócio.</p>
-<p>💳 <b>FORMA DE PAGAMENTO E ENTREGA:</b> O pagamento é feito no <b>Pix</b>, de forma rápida e segura. É só clicar no botão <b>COMPRAR</b> abaixo da capa do livro, copiar a chave Pix, fazer o pagamento e enviar o comprovante pelo WhatsApp. Assim que confirmarmos, você recebe o livro <b>diretamente no seu WhatsApp</b>, pra ler no celular quando quiser.</p>
-</div>
-</div>
+<p>Nesse ebook você vai encontrar <b>670 ideias de negócios</b> pra sair do zero e começar a empreender, mesmo com pouco dinheiro. Você vai descobrir oportunidades pra trabalhar de casa, pela internet, na sua cidade e no seu bairro, escolhendo a ideia que combina com seu bolso, seu tempo e suas habilidades.</p>
+<p><b>CONTEÚDO: Aqui estão algumas das 670 ideias que você vai encontrar no livro:</b></p>
+<ul><li><b>Ideias pra começar com pouco investimento</b></li><li><b>Ideias pra trabalhar de casa</b></li><li><b>Ideias de vendas e serviços</b></li><li><b>Ideias pela internet usando só o celular</b></li><li><b>Como escolher sua ideia e calcular o lucro</b></li></ul>
+<p>E muito mais, são 670 ideias no total pra você escolher a sua.</p>
+<p>👤 <b>PRA QUEM É INDICADO:</b> Para quem quer empreender mas não sabe por onde começar e para quem busca uma renda extra.</p>
+<p>💳 <b>PAGAMENTO E ENTREGA:</b> Pagamento no <b>Pix</b>. Clique em <b>COMPRAR</b>, copie a chave, pague e envie o comprovante pelo WhatsApp. Você recebe o livro <b>diretamente no seu WhatsApp</b>.</p>
+</div></div>
 
-<!-- DESCRIÇÃO SOCORROS -->
-<div class="janela" id="descSocorros" onclick="if(event.target==this)this.style.display='none'">
-<div class="caixa">
+<div class="janela" id="descSocorros" onclick="if(event.target==this)this.style.display='none'"><div class="caixa">
 <button class="fechar" onclick="fechar('descSocorros')">✕</button>
 <h2>🚑 PRIMEIROS SOCORROS</h2>
-<p>Nesse ebook você aprenderá como agir nas principais emergências do dia a dia, com calma e do jeito certo, até a ajuda profissional chegar. Você vai dominar as técnicas básicas de primeiros socorros pra proteger sua família, seus filhos, clientes e colegas de trabalho. Um conhecimento que pode salvar uma vida em casa, na rua, na escola ou no trabalho.</p>
-<p><b>CONTEÚDO:</b></p>
-<ul>
-<li><b>Como agir numa emergência:</b> O que fazer nos primeiros minutos, sem entrar em pânico.</li>
-<li><b>Engasgo, desmaio e convulsão:</b> Como socorrer crianças e adultos corretamente.</li>
-<li><b>Cortes, queimaduras e quedas:</b> Cuidados imediatos pra evitar piorar a situação.</li>
-<li><b>Parada cardíaca e respiração:</b> Noções de reanimação e quando chamar o socorro.</li>
-<li><b>Kit de primeiros socorros:</b> O que ter em casa, no carro e no trabalho.</li>
-</ul>
-<p>👤 <b>PRA QUEM É INDICADO:</b> Para pais e mães, professores, cuidadores, comerciantes, motoristas e para qualquer pessoa que quer estar preparada pra ajudar numa emergência.</p>
-<p>💳 <b>FORMA DE PAGAMENTO E ENTREGA:</b> O pagamento é feito no <b>Pix</b>, de forma rápida e segura. É só clicar no botão <b>COMPRAR</b> abaixo da capa do livro, copiar a chave Pix, fazer o pagamento e enviar o comprovante pelo WhatsApp. Assim que confirmarmos, você recebe o livro <b>diretamente no seu WhatsApp</b>, pra ler no celular quando quiser.</p>
-</div>
-</div>
+<p>Nesse ebook você aprenderá como agir nas principais emergências do dia a dia, com calma e do jeito certo, até a ajuda profissional chegar. Um conhecimento que pode salvar uma vida em casa, na rua, na escola ou no trabalho.</p>
+<p><b>CONTEÚDO: Aqui estão apenas alguns tópicos que você vai aprender:</b></p>
+<ul><li><b>Como agir numa emergência</b></li><li><b>Engasgo, desmaio e convulsão</b></li><li><b>Cortes, queimaduras e quedas</b></li><li><b>Parada cardíaca e respiração</b></li><li><b>Kit de primeiros socorros</b></li></ul>
+<p>E muitos outros tópicos importantes dentro do livro.</p>
+<p>👤 <b>PRA QUEM É INDICADO:</b> Para pais e mães, professores, cuidadores, comerciantes e qualquer pessoa que quer estar preparada.</p>
+<p>💳 <b>PAGAMENTO E ENTREGA:</b> Pagamento no <b>Pix</b>. Clique em <b>COMPRAR</b>, copie a chave, pague e envie o comprovante pelo WhatsApp. Você recebe o livro <b>diretamente no seu WhatsApp</b>.</p>
+</div></div>
 
-<!-- DESCRIÇÃO FAÇA E VENDA -->
-<div class="janela" id="descFaca" onclick="if(event.target==this)this.style.display='none'">
-<div class="caixa">
+<div class="janela" id="descFaca" onclick="if(event.target==this)this.style.display='none'"><div class="caixa">
 <button class="fechar" onclick="fechar('descFaca')">✕</button>
 <h2>🍰 LIVRO INTERATIVO FAÇA E VENDA</h2>
-<img src="listafaca.jpg">
-<p>Nesse livro interativo você aprenderá a produzir produtos deliciosos e lucrativos pra vender, dominando as receitas passo a passo, a apresentação e as estratégias de venda. É ideal pra quem quer vender por encomenda, no bairro, no trabalho, em feiras ou pelo delivery, começando da cozinha da própria casa, mesmo sem experiência. Com dedicação, você pode construir uma renda extra todo mês vendendo produtos que todo mundo ama comprar.</p>
-<p><b>CONTEÚDO:</b></p>
-<ul>
-<li><b>Receitas completas passo a passo:</b> Tudo que tá na lista da imagem acima, explicado de forma simples.</li>
-<li><b>Técnicas de produção:</b> Como fazer com qualidade, sem desperdício e no ponto certo.</li>
-<li><b>Embalagem e conservação:</b> Como armazenar e entregar de forma prática, bonita e segura.</li>
-<li><b>Estratégias de vendas e preço:</b> Como precificar corretamente, calcular seu lucro e conquistar clientes.</li>
-<li><b>Onde vender:</b> Encomendas, WhatsApp, Instagram, feiras, bares e delivery.</li>
-</ul>
-<p>👤 <b>PRA QUEM É INDICADO:</b> Para quem deseja aprender a fazer produtos de alta qualidade, entrar no ramo de alimentos ou ganhar uma renda extra com produtos populares e acessíveis, trabalhando de casa.</p>
-<p>💳 <b>FORMA DE PAGAMENTO E ENTREGA:</b> O pagamento é feito no <b>Pix</b>, de forma rápida e segura. É só clicar no botão <b>COMPRAR</b> abaixo da capa do livro, copiar a chave Pix, fazer o pagamento e enviar o comprovante pelo WhatsApp. Assim que confirmarmos, você recebe o livro <b>diretamente no seu WhatsApp</b>, pra ler no celular quando quiser.</p>
-</div>
-</div>
+<p>Nesse livro interativo você aprenderá a produzir produtos deliciosos e lucrativos pra vender. São <b>12 cursos completos em 1 só livro!</b> Ideal pra vender por encomenda, no bairro, em feiras ou delivery, começando da cozinha da sua casa, mesmo sem experiência.</p>
+<p><b>CONTEÚDO: Os 12 cursos que você vai aprender:</b></p>
+<ol>
+<li><b>250 Receitas de Docinhos Sem Açúcar</b></li><li><b>Pastelaria Lucrativa</b></li><li><b>Mestre do Espetinho Lucrativo</b></li><li><b>Brigadeiro Gourmet</b></li><li><b>Cerveja Artesanal</b></li><li><b>Churros Gourmet</b></li><li><b>Bolos Caseiros Lucrativos</b></li><li><b>Donuts Gourmet</b></li><li><b>Frango Assado Lucrativo</b></li><li><b>Geladinho Gourmet</b></li><li><b>Pipoca Gourmet</b></li><li><b>Marmitas Fit Lucrativas</b></li>
+</ol>
+<p>Em cada curso: receitas passo a passo, produção sem desperdício, embalagem, conservação, preço, lucro e onde vender.</p>
+<p>👤 <b>PRA QUEM É INDICADO:</b> Para quem quer entrar no ramo de alimentos ou ganhar uma renda extra trabalhando de casa.</p>
+<p>💳 <b>PAGAMENTO E ENTREGA:</b> Pagamento no <b>Pix</b>. Clique em <b>COMPRAR</b>, copie a chave, pague e envie o comprovante pelo WhatsApp. Você recebe o livro <b>diretamente no seu WhatsApp</b>.</p>
+</div></div>
 
-<!-- COMPRA / PIX -->
-<div class="janela" id="janelaCompra" onclick="if(event.target==this)this.style.display='none'">
-<div class="caixa" style="text-align:center">
+<!-- COMPRA -->
+<div class="janela" id="janelaCompra" onclick="if(event.target==this)this.style.display='none'"><div class="caixa" style="text-align:center">
 <button class="fechar" onclick="fechar('janelaCompra')">✕</button>
-<h2 id="compraTitulo"></h2>
-<p class="preco" id="compraPreco" style="text-align:center"></p>
+<h2 id="compraTitulo"></h2><p class="preco" id="compraPreco" style="text-align:center"></p>
 <p style="text-align:center">Pague com Pix copiando a chave:</p>
 <button class="botao" onclick="navigator.clipboard.writeText('43996913393');this.innerText='✅ CHAVE COPIADA!'">📋 COPIAR CHAVE PIX</button>
-<a class="botao" style="background:#25d366" href="https://wa.me/5543996913393?text=Ol%C3%A1!%20Acabei%20de%20pagar%2C%20segue%20meu%20comprovante." target="_blank">📲 ENVIAR COMPROVANTE</a>
-<p style="text-align:center">Depois de pagar, envie o comprovante pelo WhatsApp e receba seu livro no WhatsApp.</p>
-</div>
-</div>
+<a class="botao" style="background:#25d366" id="btnComprovante" href="#" target="_blank">📲 ENVIAR COMPROVANTE</a>
+<p style="text-align:center">Depois de pagar, envie o comprovante e receba seu livro no WhatsApp.</p>
+</div></div>
 
 <script>
 function abrir(id){document.getElementById(id).style.display='flex'}
 function fechar(id){document.getElementById(id).style.display='none'}
+function usuarios(){return JSON.parse(localStorage.getItem('usuarios')||'[]')}
 function comprar(titulo,preco){
 document.getElementById('compraTitulo').innerText=titulo;
 document.getElementById('compraPreco').innerText=preco;
+let ref=new URLSearchParams(location.search).get('ref')||'direto';
+let msg='Olá! Acabei de pagar o livro '+titulo+' ('+preco+'). Afiliado: '+ref+'. Segue meu comprovante.';
+document.getElementById('btnComprovante').href='https://wa.me/5543996913393?text='+encodeURIComponent(msg);
 abrir('janelaCompra');
+}
+function cadastrar(){
+let nome=cadNome.value.trim(),cpf=cadCpf.value.replace(/\D/g,''),whats=cadWhats.value.trim(),senha=cadSenha.value;
+if(!nome||cpf.length!=11||!whats||!senha){alert('Preencha tudo. O CPF precisa ter 11 números.');return}
+let lista=usuarios();
+if(lista.find(u=>u.cpf==cpf)){alert('Esse CPF já tem cadastro. Faça login.');return}
+lista.push({nome,cpf,whats,senha});
+localStorage.setItem('usuarios',JSON.stringify(lista));
+localStorage.setItem('logado',cpf);
+fechar('janelaCadastro');mostrarPainel(cpf);
+}
+function entrar(){
+let cpf=loginCpf.value.replace(/\D/g,''),senha=loginSenha.value;
+let u=usuarios().find(u=>u.cpf==cpf&&u.senha==senha);
+if(!u){alert('CPF ou senha errados, ou cadastro não existe neste aparelho.');return}
+localStorage.setItem('logado',cpf);fechar('janelaLogin');mostrarPainel(cpf);
+}
+function mostrarPainel(cpf){
+let u=usuarios().find(u=>u.cpf==cpf);
+userTitulo.innerText='Olá, '+u.nome.split(' ')[0]+'!';
+meuLink.value='https://novarenda.github.io/rendanova/?ref='+cpf;
+abrir('painelUsuario');
+}
+function entrarAdm(){
+if(admSenha.value!='C1962'){alert('Senha errada.');return}
+fechar('janelaAdmLogin');
+let lista=usuarios();
+listaAdm.innerHTML=lista.length?'<table><tr><th>Nome</th><th>CPF</th><th>WhatsApp</th></tr>'+lista.map(u=>'<tr><td>'+u.nome+'</td><td>'+u.cpf+'</td><td>'+u.whats+'</td></tr>').join('')+'</table>':'<p>Nenhum cadastro neste aparelho ainda.</p>';
+abrir('painelAdm');
 }
 </script>
 </body>
