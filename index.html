@@ -12,15 +12,18 @@ h1{color:#ffc400;font-size:34px}
 h2{color:#ffc400;font-size:28px}
 p{font-size:18px;line-height:1.6}
 .capas{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:10px 20px 36px}
-.capas img{width:260px;max-width:88vw;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.clicavel{cursor:pointer}
+.cartao{background:#fff;color:#123;width:260px;max-width:88vw;border-radius:16px;padding:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.cartao img{width:100%;border-radius:12px}
+.cartao h3{margin:14px 0 6px;font-size:20px}
+.preco{font-size:28px;font-weight:bold;color:#1b8a3c;margin:6px 0}
+.saiba{color:#1565ff;font-weight:bold;font-size:18px;cursor:pointer;text-decoration:underline;margin:10px 0}
+.botao{display:inline-block;background:#ff6d00;color:#fff;font-size:20px;font-weight:bold;padding:14px 30px;border-radius:50px;text-decoration:none;margin-top:10px;border:0;cursor:pointer}
 .passos{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .passo{background:#fff;color:#123;border-radius:16px;padding:20px;width:240px}
 .passo b{color:#e65100;font-size:20px}
-.botao{display:inline-block;background:#ff6d00;color:#fff;font-size:22px;font-weight:bold;padding:16px 34px;border-radius:50px;text-decoration:none;margin-top:18px}
 #janela{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;z-index:999;padding:14px}
-.caixa{max-height:94vh;overflow:auto;text-align:center}
-.caixa img{width:100%;max-width:460px;border-radius:16px}
+.caixa{max-height:94vh;overflow:auto;text-align:center;width:100%;max-width:480px}
+.caixa img{width:100%;border-radius:16px}
 .fechar{float:right;background:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
 footer{text-align:center;padding:24px;opacity:.85}
 </style>
@@ -33,12 +36,27 @@ footer{text-align:center;padding:24px;opacity:.85}
 <p>Sem enrolação, sem teoria chata: é aprender hoje e começar a vender amanhã.</p>
 </div>
 <div class="capas">
+<div class="cartao">
 <img src="capa670.jpg">
-<img src="capasocorros.jpg">
-<img class="clicavel" src="capafaca.jpg" onclick="document.getElementById('janela').style.display='flex'">
+<h3>670 Ideias de Negócios</h3>
+<p class="preco">R$ 19,90</p>
+<p class="saiba" onclick="abrir(false)">SAIBA MAIS</p>
+<button class="botao" onclick="abrir(false)">🛒 COMPRAR</button>
 </div>
-<div class="secao">
-<h2>👆 Clique na capa do Faça e Venda e veja os 12 cursos</h2>
+<div class="cartao">
+<img src="capasocorros.jpg">
+<h3>Primeiros Socorros</h3>
+<p class="preco">R$ 14,90</p>
+<p class="saiba" onclick="abrir(false)">SAIBA MAIS</p>
+<button class="botao" onclick="abrir(false)">🛒 COMPRAR</button>
+</div>
+<div class="cartao">
+<img src="capafaca.jpg">
+<h3>Livro Interativo Faça e Venda</h3>
+<p class="preco">R$ 27,00</p>
+<p class="saiba" onclick="abrir(true)">SAIBA MAIS</p>
+<button class="botao" onclick="abrir(true)">🛒 COMPRAR</button>
+</div>
 </div>
 <div class="secao">
 <h2>💰 Ganhe dinheiro sendo afiliado RendaNova</h2>
@@ -54,16 +72,22 @@ footer{text-align:center;padding:24px;opacity:.85}
 <div id="janela" onclick="if(event.target==this)this.style.display='none'">
 <div class="caixa">
 <button class="fechar" onclick="document.getElementById('janela').style.display='none'">✕</button>
-<img src="listafaca.jpg">
+<img id="imgLista" src="listafaca.jpg">
 <div style="background:#fff;color:#123;border-radius:16px;padding:20px;margin-top:16px">
 <p style="margin:0 0 8px"><b>Chave Pix (celular):</b></p>
 <p style="font-size:24px;font-weight:bold;margin:0">43996913393</p>
-<button class="botao" style="border:0;cursor:pointer" onclick="navigator.clipboard.writeText('43996913393');this.innerText='✅ CHAVE COPIADA!'">📋 COPIAR CHAVE PIX</button>
+<button class="botao" onclick="navigator.clipboard.writeText('43996913393');this.innerText='✅ CHAVE COPIADA!'">📋 COPIAR CHAVE PIX</button>
 <br>
-<a class="botao" style="background:#25d366" href="https://wa.me/5543996913393?text=Ol%C3%A1!%20Paguei%20o%20livro%20Fa%C3%A7a%20e%20Venda%2C%20segue%20meu%20comprovante." target="_blank">📲 ENVIAR COMPROVANTE</a>
+<a class="botao" style="background:#25d366" href="https://wa.me/5543996913393?text=Ol%C3%A1!%20Acabei%20de%20pagar%2C%20segue%20meu%20comprovante." target="_blank">📲 ENVIAR COMPROVANTE</a>
 <p>Depois de pagar, envie o comprovante no WhatsApp <b>43 99691-3393</b> e receba seu livro.</p>
 </div>
 </div>
 </div>
+<script>
+function abrir(comLista){
+document.getElementById('imgLista').style.display=comLista?'block':'none';
+document.getElementById('janela').style.display='flex';
+}
+</script>
 </body>
 </html>
