@@ -21,12 +21,12 @@ p{font-size:17px;line-height:1.55}
 .passo{background:#fff;border-radius:16px;padding:20px;width:240px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .passo b{color:#e65100;font-size:20px}
 .janela{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;z-index:999;padding:14px}
-.caixa{background:#fff;border-radius:16px;max-height:94vh;overflow:auto;width:100%;max-width:520px;padding:20px}
+.caixa{background:#fff;border-radius:16px;max-height:94vh;overflow:auto;width:100%;max-width:520px;padding:20px;box-sizing:border-box}
 .caixa p,.caixa li{font-size:16px;line-height:1.55;text-align:left}
 .fechar{float:right;background:#eee;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
-.botao{display:block;background:#ff6d00;color:#fff;font-size:19px;font-weight:bold;padding:14px 20px;border-radius:50px;text-decoration:none;margin:12px auto;border:0;cursor:pointer;width:90%}
+.botao{display:block;background:#ff6d00;color:#fff;font-size:19px;font-weight:bold;padding:14px 20px;border-radius:50px;text-decoration:none;margin:12px auto;border:0;cursor:pointer;width:100%;box-sizing:border-box;text-align:center}
 .verde{background:#1b8a3c}.cinza{background:#555}
-input{width:90%;padding:14px;margin:7px auto;display:block;font-size:17px;border:1px solid #ccc;border-radius:10px}
+input{width:100%;padding:14px;margin:7px 0;display:block;font-size:18px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
 footer{text-align:center;padding:24px;color:#666}
 table{width:100%;font-size:15px;border-collapse:collapse;margin:12px 0}
 td,th{border:1px solid #ddd;padding:9px;text-align:left}
@@ -62,7 +62,7 @@ th{background:#0b6e2f;color:#fff}
 <button class="fechar" onclick="fechar('janelaCadastro')">✕</button>
 <h2>Cadastro de Afiliado</h2>
 <input id="cadNome" placeholder="Seu nome completo">
-<input id="cadCpf" placeholder="Seu CPF (só números)" inputmode="numeric" maxlength="11">
+<input id="cadCpf" placeholder="Seu CPF, 11 números" inputmode="numeric" autocomplete="off">
 <input id="cadWhats" placeholder="Seu WhatsApp com DDD" inputmode="numeric">
 <button class="botao verde" onclick="cadastrar()">CADASTRAR</button>
 <p style="text-align:center">Já tem cadastro? <a href="#" onclick="fechar('janelaCadastro');abrir('janelaLogin');return false">Entrar só com o CPF</a></p>
@@ -72,7 +72,7 @@ th{background:#0b6e2f;color:#fff}
 <button class="fechar" onclick="fechar('janelaLogin')">✕</button>
 <h2>Entrar no meu painel</h2>
 <p style="text-align:center">É só digitar seu CPF, sem senha.</p>
-<input id="loginCpf" placeholder="Seu CPF (só números)" inputmode="numeric" maxlength="11">
+<input id="loginCpf" placeholder="Seu CPF, 11 números" inputmode="numeric" autocomplete="off">
 <button class="botao verde" onclick="entrar()">ENTRAR</button>
 <p style="text-align:center">Ainda não tem cadastro? <a href="#" onclick="fechar('janelaLogin');abrir('janelaCadastro');return false">Cadastrar</a></p>
 </div></div>
@@ -172,7 +172,7 @@ abrir('janelaCompra');
 }
 async function cadastrar(){
 let nome=cadNome.value.trim(),cpf=cadCpf.value.replace(/\D/g,''),whats=cadWhats.value.trim();
-if(!nome||cpf.length!=11||!whats){alert('Preencha tudo. O CPF precisa ter 11 números.');return}
+if(!nome||cpf.length!=11||!whats){alert('Preencha tudo. O CPF precisa ter 11 números, você digitou '+cpf.length+'.');return}
 try{
 let u=await rpc('cadastrar_afiliado',{p_nome:nome,p_cpf:cpf,p_whats:whats});
 fechar('janelaCadastro');mostrarPainel(u);
