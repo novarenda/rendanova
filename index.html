@@ -28,8 +28,9 @@ p{font-size:17px;line-height:1.55}
 .verde{background:#1b8a3c}.cinza{background:#555}
 input{width:90%;padding:14px;margin:7px auto;display:block;font-size:17px;border:1px solid #ccc;border-radius:10px}
 footer{text-align:center;padding:24px;color:#666}
-table{width:100%;font-size:14px;border-collapse:collapse}
-td,th{border:1px solid #ddd;padding:7px;text-align:left}
+table{width:100%;font-size:15px;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #ddd;padding:9px;text-align:left}
+th{background:#0b6e2f;color:#fff}
 </style>
 </head>
 <body>
@@ -37,7 +38,7 @@ td,th{border:1px solid #ddd;padding:7px;text-align:left}
 <div class="secao">
 <h1>O que é o RendaNova?</h1>
 <p>O RendaNova nasceu pra quem quer construir uma renda de verdade com as próprias mãos. Livros interativos práticos e diretos ao ponto, que ensinam passo a passo a produzir e vender, mesmo começando do zero, da cozinha da sua casa.</p>
-<button class="comprar" onclick="abrir('janelaLogin')">👤 ENTRAR / CADASTRAR</button>
+<button class="comprar" onclick="abrir('janelaLogin')">👤 ENTRAR NO MEU PAINEL</button>
 </div>
 
 <div class="loja">
@@ -50,7 +51,7 @@ td,th{border:1px solid #ddd;padding:7px;text-align:left}
 <h2>💰 Ganhe dinheiro sendo afiliado RendaNova</h2>
 <p>Não quer produzir? Ganhe indicando nossos livros. Você divulga seu link exclusivo e recebe comissão por cada venda feita através dele, sem produto, sem estoque e sem atender cliente.</p>
 <div class="passos">
-<div class="passo"><b>1. Cadastre-se</b><p>Cadastro gratuito com seu CPF e você recebe seu link exclusivo.</p></div>
+<div class="passo"><b>1. Cadastre-se</b><p>Cadastro gratuito e você recebe seu link exclusivo.</p></div>
 <div class="passo"><b>2. Divulgue</b><p>Compartilhe no WhatsApp, Instagram e Facebook.</p></div>
 <div class="passo"><b>3. Receba</b><p>A cada venda pelo seu link, a comissão é sua.</p></div>
 </div>
@@ -59,40 +60,44 @@ td,th{border:1px solid #ddd;padding:7px;text-align:left}
 </div>
 <footer>RendaNova © 2026 - Aprenda, produza e venda.</footer>
 
-<!-- CADASTRO -->
 <div class="janela" id="janelaCadastro"><div class="caixa">
 <button class="fechar" onclick="fechar('janelaCadastro')">✕</button>
 <h2>Cadastro de Afiliado</h2>
 <input id="cadNome" placeholder="Seu nome completo">
 <input id="cadCpf" placeholder="Seu CPF (só números)" inputmode="numeric" maxlength="11">
 <input id="cadWhats" placeholder="Seu WhatsApp com DDD" inputmode="numeric">
-<input id="cadSenha" type="password" placeholder="Crie uma senha">
 <button class="botao verde" onclick="cadastrar()">CADASTRAR</button>
-<p style="text-align:center">Já tem cadastro? <a href="#" onclick="fechar('janelaCadastro');abrir('janelaLogin');return false">Entrar</a></p>
+<p style="text-align:center">Já tem cadastro? <a href="#" onclick="fechar('janelaCadastro');abrir('janelaLogin');return false">Entrar só com o CPF</a></p>
 </div></div>
 
-<!-- LOGIN -->
 <div class="janela" id="janelaLogin"><div class="caixa">
 <button class="fechar" onclick="fechar('janelaLogin')">✕</button>
-<h2>Entrar</h2>
+<h2>Entrar no meu painel</h2>
+<p style="text-align:center">É só digitar seu CPF, sem senha.</p>
 <input id="loginCpf" placeholder="Seu CPF (só números)" inputmode="numeric" maxlength="11">
-<input id="loginSenha" type="password" placeholder="Sua senha">
 <button class="botao verde" onclick="entrar()">ENTRAR</button>
 <p style="text-align:center">Ainda não tem cadastro? <a href="#" onclick="fechar('janelaLogin');abrir('janelaCadastro');return false">Cadastrar</a></p>
 </div></div>
 
-<!-- PAINEL USUÁRIO -->
 <div class="janela" id="painelUsuario"><div class="caixa">
 <button class="fechar" onclick="fechar('painelUsuario')">✕</button>
 <h2 id="userTitulo">Meu Painel</h2>
+<p>Bem-vindo ao <b>RendaNova</b>! Aqui você ganha dinheiro indicando nossos livros, sem precisar produzir nada, sem estoque e sem atender cliente. É só divulgar seu link exclusivo no WhatsApp, Instagram e Facebook. Toda vez que alguém comprar pelo seu link, a comissão abaixo é sua.</p>
+<p><b>Seu código de afiliado: <span id="meuId"></span></b></p>
 <p><b>Seu link de afiliado:</b></p>
 <input id="meuLink" readonly>
 <button class="botao" onclick="navigator.clipboard.writeText(document.getElementById('meuLink').value);this.innerText='✅ LINK COPIADO!'">📋 COPIAR MEU LINK</button>
-<p>Divulgue esse link. Toda venda feita por ele é registrada no seu CPF pra você receber sua comissão.</p>
+<p><b>Quanto você ganha por cada livro vendido:</b></p>
+<table>
+<tr><th>Livro</th><th>Preço</th><th>Você ganha</th></tr>
+<tr><td>Primeiros Socorros</td><td>R$ 14,90</td><td><b>R$ 10,00</b></td></tr>
+<tr><td>670 Ideias de Negócios</td><td>R$ 19,90</td><td><b>R$ 12,00</b></td></tr>
+<tr><td>Livro Faça e Venda</td><td>R$ 27,00</td><td><b>R$ 18,00</b></td></tr>
+</table>
+<p>Exemplo: se você vender 10 livros Faça e Venda pelo seu link, você ganha <b>R$ 180,00</b>. Quanto mais divulgar, mais ganha.</p>
 <button class="botao cinza" onclick="localStorage.removeItem('logado');fechar('painelUsuario')">SAIR</button>
 </div></div>
 
-<!-- LOGIN ADM -->
 <div class="janela" id="janelaAdmLogin"><div class="caixa">
 <button class="fechar" onclick="fechar('janelaAdmLogin')">✕</button>
 <h2>Área do ADM</h2>
@@ -100,7 +105,6 @@ td,th{border:1px solid #ddd;padding:7px;text-align:left}
 <button class="botao" onclick="entrarAdm()">ENTRAR</button>
 </div></div>
 
-<!-- PAINEL ADM -->
 <div class="janela" id="painelAdm"><div class="caixa">
 <button class="fechar" onclick="fechar('painelAdm')">✕</button>
 <h2>Painel do ADM</h2>
@@ -108,11 +112,10 @@ td,th{border:1px solid #ddd;padding:7px;text-align:left}
 <div id="listaAdm"></div>
 </div></div>
 
-<!-- DESCRIÇÕES -->
 <div class="janela" id="desc670" onclick="if(event.target==this)this.style.display='none'"><div class="caixa">
 <button class="fechar" onclick="fechar('desc670')">✕</button>
 <h2>💡 670 IDEIAS DE NEGÓCIOS</h2>
-<p>Nesse ebook você vai encontrar <b>670 ideias de negócios</b> pra sair do zero e começar a empreender, mesmo com pouco dinheiro. Você vai descobrir oportunidades pra trabalhar de casa, pela internet, na sua cidade e no seu bairro, escolhendo a ideia que combina com seu bolso, seu tempo e suas habilidades.</p>
+<p>Nesse ebook você vai encontrar <b>670 ideias de negócios</b> pra sair do zero e começar a empreender, mesmo com pouco dinheiro, trabalhando de casa, pela internet ou na sua cidade.</p>
 <p><b>CONTEÚDO: Aqui estão algumas das 670 ideias que você vai encontrar no livro:</b></p>
 <ul><li><b>Ideias pra começar com pouco investimento</b></li><li><b>Ideias pra trabalhar de casa</b></li><li><b>Ideias de vendas e serviços</b></li><li><b>Ideias pela internet usando só o celular</b></li><li><b>Como escolher sua ideia e calcular o lucro</b></li></ul>
 <p>E muito mais, são 670 ideias no total pra você escolher a sua.</p>
@@ -123,7 +126,7 @@ td,th{border:1px solid #ddd;padding:7px;text-align:left}
 <div class="janela" id="descSocorros" onclick="if(event.target==this)this.style.display='none'"><div class="caixa">
 <button class="fechar" onclick="fechar('descSocorros')">✕</button>
 <h2>🚑 PRIMEIROS SOCORROS</h2>
-<p>Nesse ebook você aprenderá como agir nas principais emergências do dia a dia, com calma e do jeito certo, até a ajuda profissional chegar. Um conhecimento que pode salvar uma vida em casa, na rua, na escola ou no trabalho.</p>
+<p>Nesse ebook você aprenderá como agir nas principais emergências do dia a dia, com calma e do jeito certo, até a ajuda profissional chegar. Um conhecimento que pode salvar uma vida.</p>
 <p><b>CONTEÚDO: Aqui estão apenas alguns tópicos que você vai aprender:</b></p>
 <ul><li><b>Como agir numa emergência</b></li><li><b>Engasgo, desmaio e convulsão</b></li><li><b>Cortes, queimaduras e quedas</b></li><li><b>Parada cardíaca e respiração</b></li><li><b>Kit de primeiros socorros</b></li></ul>
 <p>E muitos outros tópicos importantes dentro do livro.</p>
@@ -134,17 +137,14 @@ td,th{border:1px solid #ddd;padding:7px;text-align:left}
 <div class="janela" id="descFaca" onclick="if(event.target==this)this.style.display='none'"><div class="caixa">
 <button class="fechar" onclick="fechar('descFaca')">✕</button>
 <h2>🍰 LIVRO INTERATIVO FAÇA E VENDA</h2>
-<p>Nesse livro interativo você aprenderá a produzir produtos deliciosos e lucrativos pra vender. São <b>12 cursos completos em 1 só livro!</b> Ideal pra vender por encomenda, no bairro, em feiras ou delivery, começando da cozinha da sua casa, mesmo sem experiência.</p>
+<p>Nesse livro interativo você aprenderá a produzir produtos deliciosos e lucrativos pra vender. São <b>12 cursos completos em 1 só livro!</b> Ideal pra vender por encomenda, no bairro, em feiras ou delivery, começando da cozinha da sua casa.</p>
 <p><b>CONTEÚDO: Os 12 cursos que você vai aprender:</b></p>
-<ol>
-<li><b>250 Receitas de Docinhos Sem Açúcar</b></li><li><b>Pastelaria Lucrativa</b></li><li><b>Mestre do Espetinho Lucrativo</b></li><li><b>Brigadeiro Gourmet</b></li><li><b>Cerveja Artesanal</b></li><li><b>Churros Gourmet</b></li><li><b>Bolos Caseiros Lucrativos</b></li><li><b>Donuts Gourmet</b></li><li><b>Frango Assado Lucrativo</b></li><li><b>Geladinho Gourmet</b></li><li><b>Pipoca Gourmet</b></li><li><b>Marmitas Fit Lucrativas</b></li>
-</ol>
-<p>Em cada curso: receitas passo a passo, produção sem desperdício, embalagem, conservação, preço, lucro e onde vender.</p>
+<ol><li><b>250 Receitas de Docinhos Sem Açúcar</b></li><li><b>Pastelaria Lucrativa</b></li><li><b>Mestre do Espetinho Lucrativo</b></li><li><b>Brigadeiro Gourmet</b></li><li><b>Cerveja Artesanal</b></li><li><b>Churros Gourmet</b></li><li><b>Bolos Caseiros Lucrativos</b></li><li><b>Donuts Gourmet</b></li><li><b>Frango Assado Lucrativo</b></li><li><b>Geladinho Gourmet</b></li><li><b>Pipoca Gourmet</b></li><li><b>Marmitas Fit Lucrativas</b></li></ol>
+<p>Em cada curso: receitas passo a passo, produção, embalagem, conservação, preço, lucro e onde vender.</p>
 <p>👤 <b>PRA QUEM É INDICADO:</b> Para quem quer entrar no ramo de alimentos ou ganhar uma renda extra trabalhando de casa.</p>
 <p>💳 <b>PAGAMENTO E ENTREGA:</b> Pagamento no <b>Pix</b>. Clique em <b>COMPRAR</b>, copie a chave, pague e envie o comprovante pelo WhatsApp. Você recebe o livro <b>diretamente no seu WhatsApp</b>.</p>
 </div></div>
 
-<!-- COMPRA -->
 <div class="janela" id="janelaCompra" onclick="if(event.target==this)this.style.display='none'"><div class="caixa" style="text-align:center">
 <button class="fechar" onclick="fechar('janelaCompra')">✕</button>
 <h2 id="compraTitulo"></h2><p class="preco" id="compraPreco" style="text-align:center"></p>
@@ -166,33 +166,41 @@ let msg='Olá! Acabei de pagar o livro '+titulo+' ('+preco+'). Afiliado: '+ref+'
 document.getElementById('btnComprovante').href='https://wa.me/5543996913393?text='+encodeURIComponent(msg);
 abrir('janelaCompra');
 }
+function gerarId(lista){
+let id;
+do{id='AF'+Math.floor(1000+Math.random()*9000)}while(lista.find(u=>u.id==id));
+return id;
+}
 function cadastrar(){
-let nome=cadNome.value.trim(),cpf=cadCpf.value.replace(/\D/g,''),whats=cadWhats.value.trim(),senha=cadSenha.value;
-if(!nome||cpf.length!=11||!whats||!senha){alert('Preencha tudo. O CPF precisa ter 11 números.');return}
+let nome=cadNome.value.trim(),cpf=cadCpf.value.replace(/\D/g,''),whats=cadWhats.value.trim();
+if(!nome||cpf.length!=11||!whats){alert('Preencha tudo. O CPF precisa ter 11 números.');return}
 let lista=usuarios();
-if(lista.find(u=>u.cpf==cpf)){alert('Esse CPF já tem cadastro. Faça login.');return}
-lista.push({nome,cpf,whats,senha});
+let existente=lista.find(u=>u.cpf==cpf);
+if(existente){fechar('janelaCadastro');mostrarPainel(cpf);return}
+lista.push({nome,cpf,whats,id:gerarId(lista)});
 localStorage.setItem('usuarios',JSON.stringify(lista));
 localStorage.setItem('logado',cpf);
 fechar('janelaCadastro');mostrarPainel(cpf);
 }
 function entrar(){
-let cpf=loginCpf.value.replace(/\D/g,''),senha=loginSenha.value;
-let u=usuarios().find(u=>u.cpf==cpf&&u.senha==senha);
-if(!u){alert('CPF ou senha errados, ou cadastro não existe neste aparelho.');return}
+let cpf=loginCpf.value.replace(/\D/g,'');
+let u=usuarios().find(u=>u.cpf==cpf);
+if(!u){alert('CPF não cadastrado neste aparelho. Faça o cadastro primeiro.');return}
 localStorage.setItem('logado',cpf);fechar('janelaLogin');mostrarPainel(cpf);
 }
 function mostrarPainel(cpf){
 let u=usuarios().find(u=>u.cpf==cpf);
+if(!u.id){u.id=gerarId(usuarios());let lista=usuarios().map(x=>x.cpf==cpf?u:x);localStorage.setItem('usuarios',JSON.stringify(lista))}
 userTitulo.innerText='Olá, '+u.nome.split(' ')[0]+'!';
-meuLink.value='https://novarenda.github.io/rendanova/?ref='+cpf;
+meuId.innerText=u.id;
+meuLink.value='https://novarenda.github.io/rendanova/?ref='+u.id;
 abrir('painelUsuario');
 }
 function entrarAdm(){
 if(admSenha.value!='C1962'){alert('Senha errada.');return}
 fechar('janelaAdmLogin');
 let lista=usuarios();
-listaAdm.innerHTML=lista.length?'<table><tr><th>Nome</th><th>CPF</th><th>WhatsApp</th></tr>'+lista.map(u=>'<tr><td>'+u.nome+'</td><td>'+u.cpf+'</td><td>'+u.whats+'</td></tr>').join('')+'</table>':'<p>Nenhum cadastro neste aparelho ainda.</p>';
+listaAdm.innerHTML=lista.length?'<table><tr><th>ID</th><th>Nome</th><th>CPF</th><th>WhatsApp</th></tr>'+lista.map(u=>'<tr><td>'+(u.id||'-')+'</td><td>'+u.nome+'</td><td>'+u.cpf+'</td><td>'+u.whats+'</td></tr>').join('')+'</table>':'<p>Nenhum cadastro neste aparelho ainda.</p>';
 abrir('painelAdm');
 }
 </script>
