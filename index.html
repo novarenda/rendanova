@@ -95,7 +95,7 @@ th{background:#0b6e2f;color:#fff}
 <tr><td>Livro Faça e Venda</td><td>R$ 27,00</td><td><b>R$ 18,00</b></td></tr>
 </table>
 <p>Exemplo: se você vender 10 livros Faça e Venda pelo seu link, você ganha <b>R$ 180,00</b>. Quanto mais divulgar, mais ganha.</p>
-<button class="botao cinza" onclick="localStorage.removeItem('logado');fechar('painelUsuario')">SAIR</button>
+<button class="botao cinza" onclick="fechar('painelUsuario')">SAIR</button>
 </div></div>
 
 <div class="janela" id="janelaAdmLogin"><div class="caixa">
@@ -108,7 +108,7 @@ th{background:#0b6e2f;color:#fff}
 <div class="janela" id="painelAdm"><div class="caixa">
 <button class="fechar" onclick="fechar('painelAdm')">✕</button>
 <h2>Painel do ADM</h2>
-<p>Afiliados cadastrados neste aparelho:</p>
+<p>Afiliados cadastrados:</p>
 <div id="listaAdm"></div>
 </div></div>
 
@@ -155,9 +155,15 @@ th{background:#0b6e2f;color:#fff}
 </div></div>
 
 <script>
+const SUPA_URL='https://ogdswjccrpjmdacibyot.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9nZHN3amNjcnBqbWRhY2lieW90Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTY3MTQsImV4cCI6MjExNDEzMjcxNH0.DEKsZm2tKOjBwcC1m9Qmhv8Svqcb4wE62eLIrKU1_-o';
+async function rpc(funcao,dados){
+let r=await fetch(SUPA_URL+'/rest/v1/rpc/'+funcao,{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify(dados)});
+if(!r.ok)throw new Error(await r.text());
+return r.json();
+}
 function abrir(id){document.getElementById(id).style.display='flex'}
 function fechar(id){document.getElementById(id).style.display='none'}
-function usuarios(){return JSON.parse(localStorage.getItem('usuarios')||'[]')}
 function comprar(titulo,preco){
 document.getElementById('compraTitulo').innerText=titulo;
 document.getElementById('compraPreco').innerText=preco;
@@ -166,42 +172,36 @@ let msg='Olá! Acabei de pagar o livro '+titulo+' ('+preco+'). Afiliado: '+ref+'
 document.getElementById('btnComprovante').href='https://wa.me/5543996913393?text='+encodeURIComponent(msg);
 abrir('janelaCompra');
 }
-function gerarId(lista){
-let id;
-do{id='AF'+Math.floor(1000+Math.random()*9000)}while(lista.find(u=>u.id==id));
-return id;
-}
-function cadastrar(){
+async function cadastrar(){
 let nome=cadNome.value.trim(),cpf=cadCpf.value.replace(/\D/g,''),whats=cadWhats.value.trim();
 if(!nome||cpf.length!=11||!whats){alert('Preencha tudo. O CPF precisa ter 11 números.');return}
-let lista=usuarios();
-let existente=lista.find(u=>u.cpf==cpf);
-if(existente){fechar('janelaCadastro');mostrarPainel(cpf);return}
-lista.push({nome,cpf,whats,id:gerarId(lista)});
-localStorage.setItem('usuarios',JSON.stringify(lista));
-localStorage.setItem('logado',cpf);
-fechar('janelaCadastro');mostrarPainel(cpf);
+try{
+let u=await rpc('cadastrar_afiliado',{p_nome:nome,p_cpf:cpf,p_whats:whats});
+fechar('janelaCadastro');mostrarPainel(u);
+}catch(e){alert('Erro no cadastro. Me avisa que eu verifico o banco.')}
 }
-function entrar(){
+async function entrar(){
 let cpf=loginCpf.value.replace(/\D/g,'');
-let u=usuarios().find(u=>u.cpf==cpf);
-if(!u){alert('CPF não cadastrado neste aparelho. Faça o cadastro primeiro.');return}
-localStorage.setItem('logado',cpf);fechar('janelaLogin');mostrarPainel(cpf);
+try{
+let u=await rpc('entrar_afiliado',{p_cpf:cpf});
+if(!u){alert('CPF não cadastrado. Faça o cadastro primeiro.');return}
+fechar('janelaLogin');mostrarPainel(u);
+}catch(e){alert('Erro ao entrar. Me avisa que eu verifico o banco.')}
 }
-function mostrarPainel(cpf){
-let u=usuarios().find(u=>u.cpf==cpf);
-if(!u.id){u.id=gerarId(usuarios());let lista=usuarios().map(x=>x.cpf==cpf?u:x);localStorage.setItem('usuarios',JSON.stringify(lista))}
+function mostrarPainel(u){
 userTitulo.innerText='Olá, '+u.nome.split(' ')[0]+'!';
 meuId.innerText=u.id;
 meuLink.value='https://novarenda.github.io/rendanova/?ref='+u.id;
 abrir('painelUsuario');
 }
-function entrarAdm(){
-if(admSenha.value!='C1962'){alert('Senha errada.');return}
+async function entrarAdm(){
+try{
+let lista=await rpc('listar_afiliados',{p_senha:admSenha.value});
+if(!lista.length){alert('Senha errada ou nenhum afiliado cadastrado ainda.');return}
 fechar('janelaAdmLogin');
-let lista=usuarios();
-listaAdm.innerHTML=lista.length?'<table><tr><th>ID</th><th>Nome</th><th>CPF</th><th>WhatsApp</th></tr>'+lista.map(u=>'<tr><td>'+(u.id||'-')+'</td><td>'+u.nome+'</td><td>'+u.cpf+'</td><td>'+u.whats+'</td></tr>').join('')+'</table>':'<p>Nenhum cadastro neste aparelho ainda.</p>';
+listaAdm.innerHTML='<table><tr><th>ID</th><th>Nome</th><th>CPF</th><th>WhatsApp</th></tr>'+lista.map(u=>'<tr><td>'+u.id+'</td><td>'+u.nome+'</td><td>'+u.cpf+'</td><td>'+u.whats+'</td></tr>').join('')+'</table>';
 abrir('painelAdm');
+}catch(e){alert('Erro no painel ADM. Me avisa que eu verifico o banco.')}
 }
 </script>
 </body>
